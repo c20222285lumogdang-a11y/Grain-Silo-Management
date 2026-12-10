@@ -13,10 +13,20 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+<<<<<<< HEAD
+=======
+
+        $middleware->trustProxies(at: '*');
+
+>>>>>>> 32205a5 (deployment)
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);
+<<<<<<< HEAD
+=======
+
+>>>>>>> 32205a5 (deployment)
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
