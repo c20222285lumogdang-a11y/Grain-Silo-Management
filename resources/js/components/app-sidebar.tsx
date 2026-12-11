@@ -1,10 +1,26 @@
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
-import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+} from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-react';
+import {
+    BookOpen,
+    ClipboardCheck,
+    Folder,
+    LayoutGrid,
+    Users,
+    Wheat,
+    Warehouse,
+} from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -12,6 +28,26 @@ const mainNavItems: NavItem[] = [
         title: 'Dashboard',
         url: '/dashboard',
         icon: LayoutGrid,
+    },
+    {
+        title: 'Farmer Management',
+        url: '/farmers',
+        icon: Users,
+    },
+    {
+        title: 'Grain Deposits',
+        url: '/grain-deposits',
+        icon: Wheat,
+    },
+    {
+        title: 'Silo Bins',
+        url: '/silo-bins',
+        icon: Warehouse,
+    },
+    {
+        title: 'Quality Inspections',
+        url: '/quality-inspections',
+        icon: ClipboardCheck,
     },
 ];
 
@@ -40,8 +76,7 @@ export function AppSidebar() {
                             </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
-                </SidebarMenu>
-            </SidebarHeader>
+                </SidebarHeader>
 
             <SidebarContent>
                 <NavMain items={mainNavItems} />
