@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FarmerController;
+use App\Http\Controllers\GrainTypeController;
 use App\Http\Controllers\GrainDepositController;
 use App\Http\Controllers\SiloBinController;
 use App\Http\Controllers\QualityInspectionController;
@@ -42,6 +43,9 @@ Route::middleware('auth')->group(function () {
 
     // FARMER MANAGEMENT
     Route::resource('farmers', FarmerController::class);
+
+    // GRAIN TYPE MANAGEMENT
+    Route::resource('grain-types', GrainTypeController::class);
 
     // GRAIN DEPOSIT MANAGEMENT
     Route::resource('grain-deposits', GrainDepositController::class);

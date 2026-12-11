@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Grain Silo Management Dashboard</title>
 
     <style>
@@ -180,12 +181,12 @@
             👨‍🌾 Farmer Management
         </a>
 
-        <a href="{{ route('grain-deposits.index') }}">
-            🌾 Grain Deposits
-        </a>
-
         <a href="{{ route('grain-types.index') }}">
             🌱 Grain Types
+        </a>
+
+        <a href="{{ route('grain-deposits.index') }}">
+            🌾 Grain Deposits
         </a>
 
         <a href="{{ route('silo-bins.index') }}">
@@ -198,6 +199,7 @@
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
+
             <button type="submit" class="logout">
                 Logout
             </button>
@@ -209,7 +211,9 @@
 
         <section class="welcome">
             <h1>Welcome to Your Dashboard!</h1>
+
             <p>Regional Agricultural Grain Silo Storage & Quality Log</p>
+
             <p>Manage farmers, grain deposits, storage bins, and grain quality.</p>
         </section>
 
@@ -220,6 +224,11 @@
             <div class="card">
                 <p>Total Farmers</p>
                 <h2>{{ \App\Models\Farmer::count() }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Grain Types</p>
+                <h2>{{ \App\Models\GrainType::count() }}</h2>
             </div>
 
             <div class="card">
@@ -245,53 +254,88 @@
 
             <div class="management-grid">
 
+                <!-- FARMERS -->
                 <div class="management-card">
                     <h3>👨‍🌾 Farmer Management</h3>
+
                     <p>Add new farmers and manage their information.</p>
 
                     <div class="action-buttons">
-                        <a href="{{ route('farmers.index') }}">View Farmers</a>
-                        <a href="{{ route('farmers.create') }}">+ Add Farmer</a>
+                        <a href="{{ route('farmers.index') }}">
+                            View Farmers
+                        </a>
+
+                        <a href="{{ route('farmers.create') }}">
+                            + Add Farmer
+                        </a>
                     </div>
                 </div>
 
+                <!-- GRAIN TYPES -->
                 <div class="management-card">
                     <h3>🌱 Grain Types</h3>
-                    <p>Manage the available grain types and storage fees.</p>
+
+                    <p>Manage grain types and their storage fees.</p>
 
                     <div class="action-buttons">
-                        <a href="{{ route('grain-types.index') }}">View Grain Types</a>
-                        <a href="{{ route('grain-types.create') }}">+ Add Grain Type</a>
+                        <a href="{{ route('grain-types.index') }}">
+                            View Grain Types
+                        </a>
+
+                        <a href="{{ route('grain-types.create') }}">
+                            + Add Grain Type
+                        </a>
                     </div>
                 </div>
 
-                <div class="management-card">
-                    <h3>🏢 Silo Bin Management</h3>
-                    <p>Manage your available silo bins and their locations.</p>
-
-                    <div class="action-buttons">
-                        <a href="{{ route('silo-bins.index') }}">View Silo Bins</a>
-                        <a href="{{ route('silo-bins.create') }}">+ Add Silo Bin</a>
-                    </div>
-                </div>
-
+                <!-- GRAIN DEPOSITS -->
                 <div class="management-card">
                     <h3>🌾 Grain Deposits</h3>
+
                     <p>Register new grain deposits and manage stored grains.</p>
 
                     <div class="action-buttons">
-                        <a href="{{ route('grain-deposits.index') }}">View Deposits</a>
-                        <a href="{{ route('grain-deposits.create') }}">+ Add Deposit</a>
+                        <a href="{{ route('grain-deposits.index') }}">
+                            View Deposits
+                        </a>
+
+                        <a href="{{ route('grain-deposits.create') }}">
+                            + Add Deposit
+                        </a>
                     </div>
                 </div>
 
+                <!-- SILO BINS -->
+                <div class="management-card">
+                    <h3>🏢 Silo Bin Management</h3>
+
+                    <p>Manage silo bins and their locations.</p>
+
+                    <div class="action-buttons">
+                        <a href="{{ route('silo-bins.index') }}">
+                            View Silo Bins
+                        </a>
+
+                        <a href="{{ route('silo-bins.create') }}">
+                            + Add Silo Bin
+                        </a>
+                    </div>
+                </div>
+
+                <!-- QUALITY INSPECTIONS -->
                 <div class="management-card">
                     <h3>📋 Quality Inspections</h3>
+
                     <p>Record and manage grain quality inspection results.</p>
 
                     <div class="action-buttons">
-                        <a href="{{ route('quality-inspections.index') }}">View Inspections</a>
-                        <a href="{{ route('quality-inspections.create') }}">+ Add Inspection</a>
+                        <a href="{{ route('quality-inspections.index') }}">
+                            View Inspections
+                        </a>
+
+                        <a href="{{ route('quality-inspections.create') }}">
+                            + Add Inspection
+                        </a>
                     </div>
                 </div>
 
