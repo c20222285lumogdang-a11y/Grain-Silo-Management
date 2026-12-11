@@ -2,63 +2,67 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GrainType;
 use Illuminate\Http\Request;
 
 class GrainTypeController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $grainTypes = GrainType::latest()->paginate(10);
+
+        return view('grain-types.index', compact('grainTypes'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('grain-types.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'grain_type' => 'required|string|max:255|unique:grain_types,grain_type',
+            'storage_fee_per_ton' => 'required|numeric|min:0',
+        ]);
+
+        GrainType::create($validated);
+
+        return redirect()
+            ->route('grain-types.index')
+            ->with('success', 'Grain type created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(GrainType $grainType)
     {
-        //
+        return redirect()->route('grain-types.index');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(GrainType $grainType)
     {
-        //
+        return view('grain-types.edit', compact('grainType'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, GrainType $grainType)
     {
-        //
+        $validated = $request->validate([
+            'grain_type' => 'required|string|max:255|unique:grain_types,grain_type,' . $grainType->id,
+            'storage_fee_per_ton' => 'required|numeric|min:0',
+        ]);
+
+        $grainType->update($validated);
+
+        return redirect()
+            ->route('grain-types.index')
+            ->with('success', 'Grain type updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(GrainType $grainType)
     {
-        //
+        $grainType->delete();
+
+        return redirect()
+            ->route('grain-types.index')
+            ->with('success', 'Grain type deleted successfully.');
     }
 }
