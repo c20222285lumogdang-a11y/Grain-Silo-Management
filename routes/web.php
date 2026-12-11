@@ -1,45 +1,30 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-<<<<<<< HEAD
-use Inertia\Inertia;
-
-Route::get('/', function () {
-    return Inertia::render('welcome');
-})->name('home');
-
-Route::middleware(['auth'])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
-});
-
-require __DIR__.'/settings.php';
-require __DIR__.'/auth.php';
-=======
-use App\Http\Controllers\GrainDepositController;
-use App\Http\Controllers\QualityInspectionController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FarmerController;
+use App\Http\Controllers\GrainDepositController;
+use App\Http\Controllers\SiloBinController;
+use App\Http\Controllers\QualityInspectionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
-use App\Http\Controllers\DashboardController;
 
-// ROOT PAGE - REDIRECT TO LOGIN
+// ROOT PAGE
 Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// GUEST ROUTES (SIGN UP AND LOG IN)
+// GUEST ROUTES
 Route::middleware('guest')->group(function () {
 
-    // SIGN UP
+    // REGISTRATION
     Route::get('/register', [RegisteredUserController::class, 'create'])
         ->name('register');
 
     Route::post('/register', [RegisteredUserController::class, 'store'])
         ->name('register.store');
 
-    // LOG IN
+    // LOGIN
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
 
@@ -48,31 +33,27 @@ Route::middleware('guest')->group(function () {
 
 });
 
-// AUTHENTICATED USER ROUTES
-Route::middleware(['auth'])->group(function () {
+// AUTHENTICATED ROUTES
+Route::middleware('auth')->group(function () {
 
     // DASHBOARD
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
-    // FARMER ROUTES
+    // FARMER MANAGEMENT
     Route::resource('farmers', FarmerController::class);
 
-    // GRAIN DEPOSIT ROUTES
-    Route::resource(
-        'grain-deposits',
-        GrainDepositController::class
-    );
+    // GRAIN DEPOSIT MANAGEMENT
+    Route::resource('grain-deposits', GrainDepositController::class);
 
-    // QUALITY INSPECTION ROUTES
-    Route::resource(
-        'quality-inspections',
-        QualityInspectionController::class
-    );
+    // SILO BIN MANAGEMENT
+    Route::resource('silo-bins', SiloBinController::class);
 
-    // LOG OUT
+    // QUALITY INSPECTION MANAGEMENT
+    Route::resource('quality-inspections', QualityInspectionController::class);
+
+    // LOGOUT
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
 
 });
->>>>>>> 32205a5 (deployment)
