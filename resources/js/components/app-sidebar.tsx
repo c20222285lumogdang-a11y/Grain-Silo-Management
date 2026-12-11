@@ -21,7 +21,7 @@ import {
     Wheat,
     Warehouse,
 } from 'lucide-react';
-import AppLogo from './app-logo';
+import AppLogo from '@/components/app-logo';
 
 const mainNavItems: NavItem[] = [
     {
@@ -76,7 +76,8 @@ export function AppSidebar() {
                             </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
-                </SidebarHeader>
+                </SidebarMenu>
+            </SidebarHeader>
 
             <SidebarContent>
                 <NavMain items={mainNavItems} />

@@ -8,9 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class SiloBin extends Model
 {
     protected $fillable = [
-        'bin_number',
-        'capacity_tons',
-        'status',
+        'silo_bin_number',
+        'location',
     ];
 
     public function grainDeposits(): HasMany

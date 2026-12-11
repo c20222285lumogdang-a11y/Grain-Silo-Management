@@ -22,9 +22,8 @@ class SiloBinController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'bin_number' => 'required|string|max:50|unique:silo_bins,bin_number',
-            'capacity_tons' => 'required|numeric|min:0',
-            'status' => 'required|in:available,occupied,maintenance',
+            'silo_bin_number' => 'required|string|max:50|unique:silo_bins,silo_bin_number',
+            'location' => 'nullable|string|max:255',
         ]);
 
         SiloBin::create($validated);
@@ -36,20 +35,19 @@ class SiloBinController extends Controller
 
     public function show(SiloBin $siloBin)
     {
-        return view('silo-bins.show', compact('siloBin'));
+        return redirect()->route('silo-bins.index');
     }
 
     public function edit(SiloBin $siloBin)
     {
-        return view('silo-bins.edit', compact('siloBin'));
+        return redirect()->route('silo-bins.index');
     }
 
     public function update(Request $request, SiloBin $siloBin)
     {
         $validated = $request->validate([
-            'bin_number' => 'required|string|max:50|unique:silo_bins,bin_number,' . $siloBin->id,
-            'capacity_tons' => 'required|numeric|min:0',
-            'status' => 'required|in:available,occupied,maintenance',
+            'silo_bin_number' => 'required|string|max:50|unique:silo_bins,silo_bin_number,' . $siloBin->id,
+            'location' => 'nullable|string|max:255',
         ]);
 
         $siloBin->update($validated);
