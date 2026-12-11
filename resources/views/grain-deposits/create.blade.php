@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Grain Deposit</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #f0f4ec;
+            background: #f4f6f3;
             padding: 30px;
         }
 
         .container {
-            max-width: 600px;
+            max-width: 650px;
             margin: auto;
             background: white;
-            padding: 25px;
+            padding: 30px;
             border-radius: 10px;
         }
 
@@ -26,20 +29,22 @@
         input, select {
             width: 100%;
             padding: 10px;
-            margin-top: 5px;
+            margin-top: 7px;
             box-sizing: border-box;
         }
 
-        button, a {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 15px;
-            background: #315b35;
+        button {
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #198754;
             color: white;
             border: none;
-            text-decoration: none;
             border-radius: 5px;
             cursor: pointer;
+        }
+
+        a {
+            margin-left: 10px;
         }
 
         .error {
@@ -50,7 +55,8 @@
 <body>
 
 <div class="container">
-    <h1>Add Grain Deposit</h1>
+
+    <h2>Add Grain Deposit</h2>
 
     @if ($errors->any())
         <div class="error">
@@ -63,10 +69,9 @@
     <form action="{{ route('grain-deposits.store') }}" method="POST">
         @csrf
 
-        <!-- FARMER -->
         <label>Farmer</label>
         <select name="farmer_id" required>
-            <option value="">Select Farmer</option>
+            <option value="">-- Select Farmer --</option>
             @foreach ($farmers as $farmer)
                 <option value="{{ $farmer->id }}"
                     {{ old('farmer_id') == $farmer->id ? 'selected' : '' }}>
@@ -75,10 +80,9 @@
             @endforeach
         </select>
 
-        <!-- GRAIN TYPE -->
         <label>Grain Type</label>
         <select name="grain_type_id" required>
-            <option value="">Select Grain Type</option>
+            <option value="">-- Select Grain Type --</option>
             @foreach ($grainTypes as $grainType)
                 <option value="{{ $grainType->id }}"
                     {{ old('grain_type_id') == $grainType->id ? 'selected' : '' }}>
@@ -87,10 +91,9 @@
             @endforeach
         </select>
 
-        <!-- SILO BIN -->
         <label>Silo Bin</label>
         <select name="silo_bin_id" required>
-            <option value="">Select Silo Bin</option>
+            <option value="">-- Select Silo Bin --</option>
             @foreach ($siloBins as $siloBin)
                 <option value="{{ $siloBin->id }}"
                     {{ old('silo_bin_id') == $siloBin->id ? 'selected' : '' }}>
@@ -99,48 +102,36 @@
             @endforeach
         </select>
 
-        <!-- MOISTURE -->
-        <label>Moisture Percentage</label>
-        <input type="number"
-               name="moisture_percentage"
-               step="0.01"
-               min="0"
-               max="100"
-               value="{{ old('moisture_percentage') }}"
-               required>
-
-        <!-- GROSS WEIGHT -->
         <label>Gross Weight (kg)</label>
         <input type="number"
-               name="gross_weight_kg"
-               step="0.01"
-               min="0"
-               value="{{ old('gross_weight_kg') }}"
-               required>
+            name="gross_weight_kg"
+            step="0.01"
+            min="0.01"
+            value="{{ old('gross_weight_kg') }}"
+            required>
 
-        <!-- TARE WEIGHT -->
         <label>Tare Weight (kg)</label>
         <input type="number"
-               name="tare_weight_kg"
-               step="0.01"
-               min="0"
-               value="{{ old('tare_weight_kg') }}"
-               required>
+            name="tare_weight_kg"
+            step="0.01"
+            min="0"
+            value="{{ old('tare_weight_kg') }}"
+            required>
 
-        <!-- STORAGE FEE -->
-        <label>Storage Fee Per Ton</label>
+        <label>Moisture Percentage (%)</label>
         <input type="number"
-               name="storage_fee_per_ton"
-               step="0.01"
-               min="0"
-               value="{{ old('storage_fee_per_ton') }}"
-               required>
+            name="moisture_percentage"
+            step="0.01"
+            min="0"
+            max="14.5"
+            value="{{ old('moisture_percentage') }}"
+            required>
 
         <button type="submit">Save Grain Deposit</button>
 
         <a href="{{ route('grain-deposits.index') }}">Cancel</a>
-
     </form>
+
 </div>
 
 </body>

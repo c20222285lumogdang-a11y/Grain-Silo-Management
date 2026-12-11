@@ -2,44 +2,34 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\GrainDeposit;
 use App\Models\Farmer;
 use App\Models\GrainType;
 use App\Models\SiloBin;
-use App\Services\GrainSiloService;
-use App\Http\Requests\StoreGrainDepositRequest;
-use App\Http\Requests\UpdateGrainDepositRequest;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\View\View;
+use App\Models\GrainDeposit;
+use Illuminate\Http\Request;
 
 class GrainDepositController extends Controller
 {
-    protected GrainSiloService $grainSiloService;
-
-    public function __construct(GrainSiloService $grainSiloService)
-    {
-        $this->grainSiloService = $grainSiloService;
-    }
-
-    // DISPLAY ALL GRAIN DEPOSITS
-    public function index(): View
+    // Display all grain deposits
+    public function index()
     {
         $grainDeposits = GrainDeposit::with([
             'farmer',
             'grainType',
-            'siloBin',
-            'qualityInspection'
-        ])->latest()->get();
+            'siloBin'
+        ])->latest()->paginate(10);
 
         return view('grain-deposits.index', compact('grainDeposits'));
     }
 
-    // SHOW CREATE FORM
-    public function create(): View
+    // Show Add Grain Deposit form
+    public function create()
     {
-        $farmers = Farmer::all();
-        $grainTypes = GrainType::all();
-        $siloBins = SiloBin::all();
+        $farmers = Farmer::orderBy('farmer_name')->get();
+
+        $grainTypes = GrainType::orderBy('grain_type')->get();
+
+        $siloBins = SiloBin::orderBy('silo_bin_number')->get();
 
         return view('grain-deposits.create', compact(
             'farmers',
@@ -48,37 +38,72 @@ class GrainDepositController extends Controller
         ));
     }
 
-    // STORE GRAIN DEPOSIT
-    public function store(StoreGrainDepositRequest $request): RedirectResponse
+    // Save new grain deposit
+    public function store(Request $request)
     {
-        $this->grainSiloService->createDeposit(
-            $request->validated()
+        $validated = $request->validate([
+            'farmer_id' => 'required|exists:farmers,id',
+            'grain_type_id' => 'required|exists:grain_types,id',
+            'silo_bin_id' => 'required|exists:silo_bins,id',
+            'gross_weight_kg' => 'required|numeric|min:0.01',
+            'tare_weight_kg' => 'required|numeric|min:0',
+            'moisture_percentage' => 'required|numeric|min:0|max:14.5',
+        ]);
+
+        if ($validated['tare_weight_kg'] > $validated['gross_weight_kg']) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'tare_weight_kg' => 'Tare weight cannot exceed gross weight.'
+                ]);
+        }
+
+        // Calculate net weight
+        $netWeight = $validated['gross_weight_kg']
+            - $validated['tare_weight_kg'];
+
+        // Get storage fee from selected grain type
+        $grainType = GrainType::findOrFail(
+            $validated['grain_type_id']
         );
+
+        $storageFee = $grainType->storage_fee_per_ton;
+
+        // Calculate total storage cost using net tons
+        $totalStorageCost = ($netWeight / 1000) * $storageFee;
+
+        // Create grain deposit
+        GrainDeposit::create([
+            'farmer_id' => $validated['farmer_id'],
+            'grain_type_id' => $validated['grain_type_id'],
+            'silo_bin_id' => $validated['silo_bin_id'],
+            'gross_weight_kg' => $validated['gross_weight_kg'],
+            'tare_weight_kg' => $validated['tare_weight_kg'],
+            'net_weight_kg' => $netWeight,
+            'moisture_percentage' => $validated['moisture_percentage'],
+            'storage_fee_per_ton' => $storageFee,
+            'total_storage_cost' => $totalStorageCost,
+        ]);
 
         return redirect()
             ->route('grain-deposits.index')
-            ->with('success', 'Grain deposit created successfully!');
+            ->with('success', 'Grain deposit created successfully.');
     }
 
-    // SHOW GRAIN DEPOSIT
-    public function show(GrainDeposit $grainDeposit): View
+    // Display one grain deposit
+    public function show(GrainDeposit $grainDeposit)
     {
-        $grainDeposit->load([
-            'farmer',
-            'grainType',
-            'siloBin',
-            'qualityInspection'
-        ]);
-
         return view('grain-deposits.show', compact('grainDeposit'));
     }
 
-    // SHOW EDIT FORM
-    public function edit(GrainDeposit $grainDeposit): View
+    // Show Edit Grain Deposit form
+    public function edit(GrainDeposit $grainDeposit)
     {
-        $farmers = Farmer::all();
-        $grainTypes = GrainType::all();
-        $siloBins = SiloBin::all();
+        $farmers = Farmer::orderBy('farmer_name')->get();
+
+        $grainTypes = GrainType::orderBy('grain_type')->get();
+
+        $siloBins = SiloBin::orderBy('silo_bin_number')->get();
 
         return view('grain-deposits.edit', compact(
             'grainDeposit',
@@ -88,28 +113,65 @@ class GrainDepositController extends Controller
         ));
     }
 
-    // UPDATE GRAIN DEPOSIT
-    public function update(
-        UpdateGrainDepositRequest $request,
-        GrainDeposit $grainDeposit
-    ): RedirectResponse {
-        $this->grainSiloService->updateDeposit(
-            $grainDeposit,
-            $request->validated()
+    // Update existing grain deposit
+    public function update(Request $request, GrainDeposit $grainDeposit)
+    {
+        $validated = $request->validate([
+            'farmer_id' => 'required|exists:farmers,id',
+            'grain_type_id' => 'required|exists:grain_types,id',
+            'silo_bin_id' => 'required|exists:silo_bins,id',
+            'gross_weight_kg' => 'required|numeric|min:0.01',
+            'tare_weight_kg' => 'required|numeric|min:0',
+            'moisture_percentage' => 'required|numeric|min:0|max:14.5',
+        ]);
+
+        if ($validated['tare_weight_kg'] > $validated['gross_weight_kg']) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'tare_weight_kg' => 'Tare weight cannot exceed gross weight.'
+                ]);
+        }
+
+        // Calculate net weight
+        $netWeight = $validated['gross_weight_kg']
+            - $validated['tare_weight_kg'];
+
+        // Get updated storage fee
+        $grainType = GrainType::findOrFail(
+            $validated['grain_type_id']
         );
+
+        $storageFee = $grainType->storage_fee_per_ton;
+
+        // Calculate updated storage cost
+        $totalStorageCost = ($netWeight / 1000) * $storageFee;
+
+        // Update grain deposit
+        $grainDeposit->update([
+            'farmer_id' => $validated['farmer_id'],
+            'grain_type_id' => $validated['grain_type_id'],
+            'silo_bin_id' => $validated['silo_bin_id'],
+            'gross_weight_kg' => $validated['gross_weight_kg'],
+            'tare_weight_kg' => $validated['tare_weight_kg'],
+            'net_weight_kg' => $netWeight,
+            'moisture_percentage' => $validated['moisture_percentage'],
+            'storage_fee_per_ton' => $storageFee,
+            'total_storage_cost' => $totalStorageCost,
+        ]);
 
         return redirect()
             ->route('grain-deposits.index')
-            ->with('success', 'Grain deposit updated successfully!');
+            ->with('success', 'Grain deposit updated successfully.');
     }
 
-    // DELETE GRAIN DEPOSIT
-    public function destroy(GrainDeposit $grainDeposit): RedirectResponse
+    // Delete grain deposit
+    public function destroy(GrainDeposit $grainDeposit)
     {
         $grainDeposit->delete();
 
         return redirect()
             ->route('grain-deposits.index')
-            ->with('success', 'Grain deposit deleted successfully!');
+            ->with('success', 'Grain deposit deleted successfully.');
     }
 }

@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Grain Silo Management Dashboard</title>
 
     <style>
@@ -82,6 +81,54 @@
             color: #14532d;
         }
 
+        .management {
+            margin-top: 30px;
+        }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .management-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .management-card h3 {
+            margin-top: 0;
+            color: #14532d;
+        }
+
+        .management-card p {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-buttons a {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 7px;
+            background: #166534;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .action-buttons a:hover {
+            background: #14532d;
+        }
+
         .logout {
             margin-top: 30px;
             width: 100%;
@@ -111,7 +158,8 @@
                 padding: 15px;
             }
 
-            .cards {
+            .cards,
+            .management-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -134,6 +182,14 @@
 
         <a href="{{ route('grain-deposits.index') }}">
             🌾 Grain Deposits
+        </a>
+
+        <a href="{{ route('grain-types.index') }}">
+            🌱 Grain Types
+        </a>
+
+        <a href="{{ route('silo-bins.index') }}">
+            🏢 Silo Bin Management
         </a>
 
         <a href="{{ route('quality-inspections.index') }}">
@@ -179,6 +235,66 @@
             <div class="card">
                 <p>Quality Inspections</p>
                 <h2>{{ \App\Models\QualityInspection::count() }}</h2>
+            </div>
+
+        </section>
+
+        <section class="management">
+
+            <h2>Management</h2>
+
+            <div class="management-grid">
+
+                <div class="management-card">
+                    <h3>👨‍🌾 Farmer Management</h3>
+                    <p>Add new farmers and manage their information.</p>
+
+                    <div class="action-buttons">
+                        <a href="{{ route('farmers.index') }}">View Farmers</a>
+                        <a href="{{ route('farmers.create') }}">+ Add Farmer</a>
+                    </div>
+                </div>
+
+                <div class="management-card">
+                    <h3>🌱 Grain Types</h3>
+                    <p>Manage the available grain types and storage fees.</p>
+
+                    <div class="action-buttons">
+                        <a href="{{ route('grain-types.index') }}">View Grain Types</a>
+                        <a href="{{ route('grain-types.create') }}">+ Add Grain Type</a>
+                    </div>
+                </div>
+
+                <div class="management-card">
+                    <h3>🏢 Silo Bin Management</h3>
+                    <p>Manage your available silo bins and their locations.</p>
+
+                    <div class="action-buttons">
+                        <a href="{{ route('silo-bins.index') }}">View Silo Bins</a>
+                        <a href="{{ route('silo-bins.create') }}">+ Add Silo Bin</a>
+                    </div>
+                </div>
+
+                <div class="management-card">
+                    <h3>🌾 Grain Deposits</h3>
+                    <p>Register new grain deposits and manage stored grains.</p>
+
+                    <div class="action-buttons">
+                        <a href="{{ route('grain-deposits.index') }}">View Deposits</a>
+                        <a href="{{ route('grain-deposits.create') }}">+ Add Deposit</a>
+                    </div>
+                </div>
+
+                <div class="management-card">
+                    <h3>📋 Quality Inspections</h3>
+                    <p>Record and manage grain quality inspection results.</p>
+
+                    <div class="action-buttons">
+                        <a href="{{ route('quality-inspections.index') }}">View Inspections</a>
+                        <a href="{{ route('quality-inspections.create') }}">+ Add Inspection</a>
+                    </div>
+                </div>
+
             </div>
 
         </section>

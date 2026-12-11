@@ -1,13 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Grain Deposit</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
             background: #f0f4ec;
             padding: 30px;
         }
+
         .container {
             max-width: 600px;
             margin: auto;
@@ -15,17 +19,20 @@
             padding: 25px;
             border-radius: 10px;
         }
+
         label {
             display: block;
             margin-top: 15px;
             font-weight: bold;
         }
+
         input, select {
             width: 100%;
             padding: 10px;
             margin-top: 5px;
             box-sizing: border-box;
         }
+
         button, a {
             display: inline-block;
             margin-top: 20px;
@@ -37,11 +44,17 @@
             border-radius: 5px;
             cursor: pointer;
         }
-        .error { color: red; }
+
+        .error {
+            color: red;
+        }
     </style>
 </head>
+
 <body>
+
 <div class="container">
+
     <h1>Edit Grain Deposit</h1>
 
     @if ($errors->any())
@@ -86,25 +99,44 @@
             @endforeach
         </select>
 
-        <label>Moisture Percentage</label>
-        <input type="number" name="moisture_percentage" step="0.01"
-            value="{{ old('moisture_percentage', $grainDeposit->moisture_percentage) }}" required>
+        <label>Moisture Percentage (%)</label>
+        <input
+            type="number"
+            name="moisture_percentage"
+            step="0.01"
+            min="0"
+            max="14.5"
+            value="{{ old('moisture_percentage', $grainDeposit->moisture_percentage) }}"
+            required
+        >
 
         <label>Gross Weight (kg)</label>
-        <input type="number" name="gross_weight_kg" step="0.01"
-            value="{{ old('gross_weight_kg', $grainDeposit->gross_weight_kg) }}" required>
+        <input
+            type="number"
+            name="gross_weight_kg"
+            step="0.01"
+            min="0.01"
+            value="{{ old('gross_weight_kg', $grainDeposit->gross_weight_kg) }}"
+            required
+        >
 
         <label>Tare Weight (kg)</label>
-        <input type="number" name="tare_weight_kg" step="0.01"
-            value="{{ old('tare_weight_kg', $grainDeposit->tare_weight_kg) }}" required>
-
-        <label>Storage Fee Per Ton</label>
-        <input type="number" name="storage_fee_per_ton" step="0.01"
-            value="{{ old('storage_fee_per_ton', $grainDeposit->storage_fee_per_ton) }}" required>
+        <input
+            type="number"
+            name="tare_weight_kg"
+            step="0.01"
+            min="0"
+            value="{{ old('tare_weight_kg', $grainDeposit->tare_weight_kg) }}"
+            required
+        >
 
         <button type="submit">Update Grain Deposit</button>
+
         <a href="{{ route('grain-deposits.index') }}">Cancel</a>
+
     </form>
+
 </div>
+
 </body>
 </html>
